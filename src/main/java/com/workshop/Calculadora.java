@@ -1,31 +1,35 @@
 package com.workshop;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.io.File;
-
 public class Calculadora {
 
-    public int X;
+    private static final double LIMITE_DESCONTO = 100;
+    private static final double FATOR_DESCONTO = 0.9;
+    private static final double ALIQUOTA_IMPOSTO = 0.27;
+
+    private int x;
 
     public int soma(int a, int b) {
         return a + b;
     }
 
-    public double CalcularDesconto(double preco) {
-        if (preco > 100) return preco * 0.9;
-        else return preco;
+    public double calcularDesconto(double preco) {
+        if (preco > LIMITE_DESCONTO) {
+            return preco * FATOR_DESCONTO;
+        } else {
+            return preco;
+        }
     }
 
     public double calcularImposto(double valor) {
-        double resultado = valor * 0.27;
+        double resultado = valor * ALIQUOTA_IMPOSTO;
         return resultado;
     }
 
     public int fatorial(int n) {
         int r = 1;
-        for (int i = 1; i <= n; i++) r = r * i;
+        for (int i = 1; i <= n; i++) {
+            r = r * i;
+        }
         return r;
     }
 }
